@@ -39,10 +39,12 @@ SDL2TEST_SRCS := \
 	$(wildcard $(SDL2_DIR)/src/test/*.c)
 
 NXDK_CFLAGS += -I$(SDL2_DIR)/include \
-               -DXBOX
+               -DXBOX \
+               -mno-mmx
 
 NXDK_CXXFLAGS += -I$(SDL2_DIR)/include \
-                 -DXBOX
+                 -DXBOX \
+                 -mno-mmx
 
 SDL2_OBJS = $(addsuffix .obj, $(basename $(SDL2_SRCS)))
 SDL2TEST_OBJS = $(addsuffix .obj, $(basename $(SDL2TEST_SRCS)))
